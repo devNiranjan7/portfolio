@@ -217,12 +217,16 @@ export default function Home() {
                                             <a
                                                 className="pill pill-bone"
                                                 href={p.live}
+                                                target="_blank"
+                                                rel="noreferrer"
                                             >
                                                 Open {p.name}
                                             </a>
                                             <a
                                                 className="pill pill-line"
                                                 href={p.code}
+                                                target="_blank"
+                                                rel="noreferrer"
                                             >
                                                 View code
                                             </a>
@@ -273,10 +277,20 @@ export default function Home() {
                                 {email}
                             </a>
                             <div className="mt-10 flex flex-wrap gap-3">
-                                <a className="pill pill-line" href={github}>
+                                <a
+                                    className="pill pill-line"
+                                    href={github}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
                                     GitHub
                                 </a>
-                                <a className="pill pill-line" href={linkedin}>
+                                <a
+                                    className="pill pill-line"
+                                    href={linkedin}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
                                     LinkedIn
                                 </a>
                                 <Resume className="pill-bone" />

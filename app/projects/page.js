@@ -58,6 +58,8 @@ export default function Projects() {
                                         <a
                                             className="pill pill-bone"
                                             href={p.live}
+                                            target="_blank"
+                                            rel="noreferrer"
                                             aria-label={`Open ${p.name}`}
                                         >
                                             Live demo
@@ -66,6 +68,8 @@ export default function Projects() {
                                     <a
                                         className="pill pill-line"
                                         href={p.code}
+                                        target="_blank"
+                                        rel="noreferrer"
                                         aria-label={`${p.name} code`}
                                     >
                                         View code

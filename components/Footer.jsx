@@ -34,7 +34,12 @@ export default function Footer({ base = "" }) {
                                 ["LinkedIn", linkedin],
                             ].map(([n, u]) => (
                                 <li key={n}>
-                                    <a className="hover:text-gold" href={u}>
+                                    <a
+                                        className="hover:text-gold"
+                                        href={u}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
                                         {n}
                                     </a>
                                 </li>

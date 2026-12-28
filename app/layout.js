@@ -2,7 +2,7 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 
-const title = "Dev Niranjan, developer";
+const title = "Dev Niranjan | Full-Stack Developer";
 const description =
     "IT student at HBTU Kanpur building full-stack and machine learning projects.";
 // Vercel sets this at build time, so link previews get a full image address.

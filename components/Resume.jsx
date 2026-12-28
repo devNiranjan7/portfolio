@@ -1,11 +1,12 @@
 export default function Resume({
     className = "",
-    children = "Download resume",
+    children = "View resume",
 }) {
     return (
         <a
             href="resume.pdf"
-            download="Dev_Niranjan_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
             className={`pill ${className}`}
         >
             {children}
