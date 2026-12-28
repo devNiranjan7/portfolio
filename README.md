@@ -29,7 +29,7 @@ My personal portfolio: who I am, the tools I use and the projects I have built. 
 
 ## Features
 - **Responsive** layout for phones, tablets and desktops
-- **Hero** with portrait, resume download and a small question box
+- **Hero** with portrait, resume link that opens in a new tab, and a small question box
 - **About**, tabbed **tech stack**, stacked **featured projects** and a **contact form**
 - **All projects** page at `/projects`
 - **Accessible** focus states, and animations that respect "reduce motion"
@@ -96,19 +96,12 @@ Without a key, **Send message** opens the visitor's mail app. To receive message
 `.env` is listed in `.gitignore`, so it is never pushed to GitHub. That is why Vercel needs the variable too. `.env.example` shows the format.
 
 ## Deployment
-1. Create an empty GitHub repository named `portfolio`, then run:
-   ```bash
-   git init
-   git add .
-   git commit -m "Portfolio website"
-   git branch -M main
-   git remote add origin https://github.com/devNiranjan7/portfolio.git
-   git push -u origin main
-   ```
-2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository.
-3. Keep the detected **Next.js** settings and click **Deploy**.
+1. On [vercel.com](https://vercel.com), choose **Add New → Project** and import [`devNiranjan7/portfolio`](https://github.com/devNiranjan7/portfolio).
+2. Keep the detected **Next.js** settings and deploy. The build creates a static export in `out/`.
 
-Each later push to `main` redeploys the site.
+To deploy your own copy, fork this repository on GitHub and import your fork into Vercel. You can also use the clone from [Getting started](#getting-started), change its `origin` remote to your new repository, and push it; don't run `git init` inside the existing clone.
+
+Vercel automatically deploys pushes to the project's configured production branch.
 
 ## Contact
 **Dev Niranjan**, B.Tech IT, HBTU Kanpur
