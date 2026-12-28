@@ -7,6 +7,7 @@ const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
 export default function ContactForm() {
     const [status, setStatus] = useState("");
+    const [sender, setSender] = useState("");
     const submit = async (e) => {
         e.preventDefault();
         const form = e.currentTarget;
@@ -26,14 +27,42 @@ export default function ContactForm() {
                 body: JSON.stringify({ access_key: key, ...f }),
             });
             if (!res.ok) throw new Error();
-            form.reset();
-            setStatus("Message sent.");
+            setStatus("");
+            setSender(f.name.trim().split(/\s+/)[0] || "there");
         } catch {
             setStatus(`Not sent. Please write to ${email}.`);
         }
     };
     const field =
         "mt-2 w-full rounded-md border border-line bg-[#232322] px-3 py-3 text-base placeholder:text-faint focus:border-gold";
+    if (sender)
+        return (
+            <div
+                role="status"
+                className="panel pop flex min-h-105 flex-col items-center justify-center rounded-2xl p-8 text-center"
+            >
+                <span
+                    aria-hidden="true"
+                    className="grid size-16 place-items-center rounded-full border border-gold text-3xl text-gold"
+                >
+                    ✓
+                </span>
+                <h3 className="display mt-7 text-4xl break-words max-w-full">
+                    Thank you, {sender}!
+                </h3>
+                <p className="mt-4 max-w-sm text-muted">
+                    Your message has reached me. I&apos;ll reply to you by email
+                    soon.
+                </p>
+                <button
+                    type="button"
+                    className="pill pill-line mt-8"
+                    onClick={() => setSender("")}
+                >
+                    Send another message
+                </button>
+            </div>
+        );
     return (
         <form
             onSubmit={submit}

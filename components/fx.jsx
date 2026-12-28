@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from "react";
 export const reduced = () =>
     matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Reveal({ children, className = "", delay = 0 }) {
+export function Reveal({
+    children,
+    className = "",
+    delay = 0,
+    as: Tag = "div",
+    style,
+}) {
     const ref = useRef(null);
     useEffect(() => {
         const el = ref.current;
@@ -24,9 +30,9 @@ export function Reveal({ children, className = "", delay = 0 }) {
         return () => io.disconnect();
     }, [delay]);
     return (
-        <div ref={ref} className={className}>
+        <Tag ref={ref} className={className} style={style}>
             {children}
-        </div>
+        </Tag>
     );
 }
 
@@ -59,6 +65,7 @@ export function ScrollText({ text, className = "" }) {
     useEffect(() => {
         if (reduced()) return;
         const on = () => {
+            if (!ref.current) return; // can fire while the page is changing
             const r = ref.current.getBoundingClientRect();
             setP(
                 Math.min(

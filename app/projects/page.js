@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Mockup from "@/components/Mockup";
@@ -10,9 +11,9 @@ export default function Projects() {
         <>
             <Navbar base="/" />
             <main className="mx-auto min-h-[80svh] max-w-310 px-5 pb-28 pt-32">
-                <a href="/#work" className="pill pill-line rise">
+                <Link href="/#work" className="pill pill-line rise">
                     ← Back to home
-                </a>
+                </Link>
                 <div className="rise mb-14 mt-10">
                     <p className="label mb-4">Projects</p>
                     <h1 className="display text-5xl md:text-7xl">

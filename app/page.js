@@ -5,6 +5,7 @@ import Resume from "@/components/Resume";
 import Skills from "@/components/Skills";
 import Mockup from "@/components/Mockup";
 import Footer from "@/components/Footer";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { Reveal, Glow, ScrollText } from "@/components/fx";
 import { email, projects, github, linkedin } from "@/data/portfolio";
@@ -187,7 +188,8 @@ export default function Home() {
                     </Head>
                     <div className="space-y-8">
                         {projects.map((p, i) => (
-                            <article
+                            <Reveal
+                                as="article"
                                 key={p.name}
                                 className="stack-card panel overflow-hidden rounded-3xl"
                                 style={{ top: `${88 + i * 18}px` }}
@@ -233,7 +235,7 @@ export default function Home() {
                                         </div>
                                     </div>
                                     <div
-                                        className="flex items-center p-5 md:p-10"
+                                        className="hidden items-center p-10 lg:flex"
                                         style={{
                                             background: `radial-gradient(120% 120% at 80% 0%, ${p.wash}, #1b1b1a)`,
                                         }}
@@ -243,13 +245,13 @@ export default function Home() {
                                         </div>
                                     </div>
                                 </div>
-                            </article>
+                            </Reveal>
                         ))}
                     </div>
                     <div className="mt-12 flex justify-center">
-                        <a href="/projects" className="pill pill-line pill-lg">
+                        <Link href="/projects" className="pill pill-line pill-lg">
                             Show all projects
-                        </a>
+                        </Link>
                     </div>
                 </section>
 

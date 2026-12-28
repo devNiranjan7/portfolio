@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { nav, github, linkedin } from "@/data/portfolio";
 
 const wrap = "mx-auto max-w-[1240px] px-5";
 
 export default function Footer({ base = "" }) {
+    const A = base ? Link : "a";
     return (
         <footer className="border-t border-strong pt-16">
             <div className={`${wrap} flex flex-wrap justify-between gap-10`}>
@@ -16,12 +18,12 @@ export default function Footer({ base = "" }) {
                         <ul className="space-y-2">
                             {nav.map(([n, id]) => (
                                 <li key={id}>
-                                    <a
+                                    <A
                                         className="hover:text-gold"
                                         href={`${base}#${id}`}
                                     >
                                         {n}
-                                    </a>
+                                    </A>
                                 </li>
                             ))}
                         </ul>

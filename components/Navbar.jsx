@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Resume from "./Resume";
 import { nav } from "@/data/portfolio";
 
@@ -7,6 +8,8 @@ export default function Navbar({ base = "" }) {
     const [open, setOpen] = useState(false);
     const [active, setActive] = useState(base ? "work" : "");
     const [progress, setProgress] = useState(0);
+    // On other pages, Link changes page without reloading the whole site.
+    const A = base ? Link : "a";
     useEffect(() => {
         const on = () => {
             setProgress(
@@ -29,13 +32,13 @@ export default function Navbar({ base = "" }) {
     }, []);
     const links = nav.map(([name, id]) => (
         <li key={id}>
-            <a
+            <A
                 href={`${base}#${id}`}
                 onClick={() => setOpen(false)}
                 className={`block rounded-full px-4 py-2 transition ${active === id ? "bg-raised text-bone" : "text-muted hover:text-bone"}`}
             >
                 {name}
-            </a>
+            </A>
         </li>
     ));
     return (
@@ -44,12 +47,12 @@ export default function Navbar({ base = "" }) {
                 aria-label="Main"
                 className="mx-auto flex h-16 max-w-310 items-center justify-between gap-4 px-5"
             >
-                <a
+                <A
                     href={`${base}#top`}
                     className="flex items-center gap-2.5 text-lg font-medium tracking-tight"
                 >
                     Dev Niranjan
-                </a>
+                </A>
                 <ul className="hidden font-label text-[13px] md:flex">
                     {links}
                 </ul>
@@ -57,9 +60,9 @@ export default function Navbar({ base = "" }) {
                     <Resume className="pill-line hidden! h-9! sm:inline-flex!">
                         Resume
                     </Resume>
-                    <a href={`${base}#contact`} className="pill pill-bone h-9!">
+                    <A href={`${base}#contact`} className="pill pill-bone h-9!">
                         Let&apos;s talk
-                    </a>
+                    </A>
                     <button
                         className="pill pill-line h-9! px-3! md:hidden!"
                         aria-expanded={open}
