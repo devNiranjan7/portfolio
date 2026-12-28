@@ -18,6 +18,12 @@ export const metadata = {
         type: "website",
         images: ["/dev-niranjan.webp"],
     },
+    verification: {
+        google: "KsG4qnMPayUCoxEZyzfKSqTzpg6dgWFYF3LeV28RkkE",
+        other: {
+            "p:domain_verify": "cc0fbbd19c40332236d760c592d09bb8",
+        },
+    },
 };
 
 export const viewport = { themeColor: "#151515" };
