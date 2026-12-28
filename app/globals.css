@@ -1,0 +1,188 @@
+@import "tailwindcss";
+/* Colours: Retool charcoal and bone, Linear surface steps, Oura gold */
+@theme {
+    --color-canvas: #151515;
+    --color-inset: #0e0e0e;
+    --color-card: #1b1b1a;
+    --color-raised: #242424;
+    --color-bone: #e9ebdf;
+    --color-muted: #b6b8af;
+    --color-faint: #85877f;
+    --color-line: #2e2f2d;
+    --color-strong: #433e38;
+    --color-gold: #ddaa61;
+    --font-sans: "Geist Variable", Helvetica, Arial, sans-serif;
+    --font-label: "Space Grotesk Variable", ui-sans-serif, sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+body {
+    background: var(--color-canvas);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+::selection {
+    background: var(--color-gold);
+    color: #151515;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+}
+.display {
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+.label {
+    font-family: var(--font-label);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0 1.4rem;
+    height: 44px;
+    font-family: var(--font-label);
+    font-size: 14px;
+    cursor: pointer;
+    transition:
+        transform 0.25s,
+        background 0.25s,
+        border-color 0.25s;
+}
+.pill:hover {
+    transform: translateY(-2px);
+}
+.pill-bone {
+    background: var(--color-bone);
+    color: #151515;
+}
+.pill-bone:hover {
+    background: #fff8e8;
+}
+.pill-line {
+    border: 1px solid #8b867f;
+}
+.pill-line:hover {
+    border-color: var(--color-bone);
+}
+.pill-lg {
+    height: 60px;
+    padding: 0 2.2rem;
+    font-size: 15px;
+}
+/* Linear: faint top edge highlight on lifted panels */
+.panel {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.glowcell {
+    position: relative;
+}
+.glowcell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+    background: radial-gradient(
+        320px circle at var(--x, 50%) var(--y, 50%),
+        rgb(221 170 97 / 0.13),
+        transparent 70%
+    );
+}
+.glowcell:hover::after {
+    opacity: 1;
+}
+.halo {
+    background: radial-gradient(
+        closest-side,
+        rgb(175 117 27 / 0.28),
+        transparent
+    );
+}
+.rise {
+    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+}
+.js-reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+        opacity 0.9s,
+        transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js-reveal.in {
+    opacity: 1;
+    transform: none;
+}
+.pop {
+    animation: rise 0.5s both;
+}
+.bar {
+    transform-origin: left;
+    animation: grow 3.2s ease-in-out infinite alternate;
+}
+@keyframes grow {
+    from {
+        transform: scaleX(0.35);
+    }
+}
+.stack-card {
+    position: sticky;
+}
+.project-card {
+    transition: border-color 0.3s;
+}
+.project-card:hover {
+    border-color: var(--color-strong);
+}
+.project-shot {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    mask-image: linear-gradient(#000 72%, transparent);
+}
+.project-card:hover .project-shot {
+    transform: translateY(-10px);
+}
+/* Portrait: arched frame with a second gold outline; the photo itself is untouched */
+.arch {
+    border-radius: 999px 999px 24px 24px;
+}
+@media (max-width: 1023px), (max-height: 700px) {
+    .stack-card {
+        position: static;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
