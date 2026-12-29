@@ -15,11 +15,90 @@ const notes = {
     Tools: "These help me track changes, test what I write, manage files and accounts, and take a project from my laptop to a live link that anyone can open.",
 };
 
+// Phones and tablets: each group opens in place. Closed rows preview their tools,
+// so visitors can see there is something inside.
+function Accordion() {
+    const [open, setOpen] = useState(0);
+    const toggle = (k, button) => {
+        setOpen(k === open ? -1 : k);
+        // Closing a row above can push the tapped one under the navbar.
+        setTimeout(() => {
+            const gap = button.getBoundingClientRect().top - 76;
+            if (gap < 0) scrollBy({ top: gap });
+        }, 320);
+    };
+    return (
+        <div className="space-y-2.5 lg:hidden">
+            {skills.map(([g, list], k) => {
+                const on = k === open;
+                return (
+                    <div
+                        key={g}
+                        className={`overflow-hidden rounded-2xl border bg-card transition has-[button:active]:scale-[0.98] ${on ? "border-gold" : "border-line"}`}
+                    >
+                        <h3>
+                            <button
+                                type="button"
+                                onClick={(e) => toggle(k, e.currentTarget)}
+                                aria-expanded={on}
+                                aria-controls={`skill-${k}`}
+                                className="block w-full cursor-pointer px-5 py-4 text-left"
+                            >
+                                <span className="block text-lg tracking-tight">
+                                    <span
+                                        aria-hidden="true"
+                                        className={`mr-3 inline-block h-1.5 rounded-full bg-gold align-middle transition-all ${on ? "w-5" : "w-1.5"}`}
+                                    />
+                                    {g}
+                                </span>
+                                {!on && (
+                                    <span className="mt-1 block overflow-hidden whitespace-nowrap text-sm text-faint mask-[linear-gradient(90deg,#000_65%,transparent)]">
+                                        {list.join(", ")}
+                                    </span>
+                                )}
+                            </button>
+                        </h3>
+                        <div
+                            id={`skill-${k}`}
+                            inert={!on}
+                            className={`grid transition-[grid-template-rows] duration-300 ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                        >
+                            <div className="overflow-hidden">
+                                <p className="px-5 text-muted">{notes[g]}</p>
+                                <ul className="flex flex-wrap gap-2 p-5">
+                                    {list.map((s) => (
+                                        <li
+                                            key={s}
+                                            className="rounded-xl border border-line bg-inset px-4 py-2.5 text-[15px] tracking-tight"
+                                        >
+                                            {s}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
 export default function Skills() {
+    return (
+        <>
+            <Accordion />
+            <Tabs />
+        </>
+    );
+}
+
+// Laptops and desktops: groups on the left, their tools on the right.
+function Tabs() {
     const [i, setI] = useState(0);
     return (
-        <div className="grid overflow-hidden rounded-2xl border border-line lg:grid-cols-[300px_1fr]">
-            <ul className="border-line max-lg:border-b lg:border-r">
+        <div className="hidden overflow-hidden rounded-2xl border border-line lg:grid lg:grid-cols-[300px_1fr]">
+            <ul className="border-r border-line">
                 {skills.map(([g], k) => (
                     <li key={g} className="border-b border-line last:border-0">
                         <button

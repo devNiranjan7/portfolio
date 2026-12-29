@@ -61,7 +61,7 @@ Dark, warm and calm. Bone replaces white, charcoal replaces black, and structure
 - **Prompt box:** bone box with a second outline 5px outside; typed question, answer and suggestion chips.
 - **Portrait:** the original photo, not filtered or flipped, in an arched frame with a thin gold outline 10px outside and a soft halo behind.
 - **All-projects card:** illustration on a coloured wash, then name, description, stack chips and two pills. The illustration lifts on hover.
-- **Skills:** group list on the left, description and tiles on the right.
+- **Skills:** from 1024px, group list on the left, description and tiles on the right. Below that, an accordion whose closed rows preview their tools with a fade.
 - **Project card:** text on the left, illustrated app window on a coloured wash on the right.
 - **Contact form:** panel with labelled fields and a full-width bone button.
 - **Footer:** link columns above a full-width name.
