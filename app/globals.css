@@ -119,20 +119,20 @@ textarea:focus-visible {
     );
 }
 .rise {
-    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(28px);
+        transform: translateY(16px);
     }
 }
 .js-reveal {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateY(20px);
     transition:
-        opacity 0.9s,
-        transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+        opacity 0.45s,
+        transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .js-reveal.in {
     opacity: 1;
@@ -205,7 +205,7 @@ textarea:focus-visible {
 /* About facts: gold timeline */
 .tl-item {
     position: relative;
-    padding: 0 0 24px 30px;
+    padding: 0 0 20px 30px;
 }
 .tl-item:last-child {
     padding-bottom: 0;
@@ -241,13 +241,13 @@ textarea:focus-visible {
     transform: scaleY(0);
 }
 .tl-in .tl-item > * {
-    animation: tl-text 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) forwards;
+    animation: tl-text 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) forwards;
 }
 .tl-in .tl-item::before {
     animation: tl-dot 0.3s ease-out var(--d) forwards;
 }
 .tl-in .tl-item::after {
-    animation: tl-line 0.28s linear var(--d) forwards;
+    animation: tl-line 0.09s linear var(--d) forwards;
 }
 @keyframes tl-text {
     from {

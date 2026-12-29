@@ -147,7 +147,7 @@ export default function Home() {
                             {roles.map(([t, d, tags], i) => (
                                 <Reveal
                                     key={t}
-                                    delay={i * 120}
+                                    delay={i * 60}
                                     className="border-b border-r border-line"
                                 >
                                     <Glow className="flex h-full flex-col p-8 md:p-10">
@@ -300,7 +300,7 @@ export default function Home() {
                                 <Resume className="pill-bone" />
                             </div>
                         </Reveal>
-                        <Reveal delay={120}>
+                        <Reveal delay={60}>
                             <ContactForm />
                         </Reveal>
                     </div>

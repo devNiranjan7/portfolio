@@ -25,9 +25,9 @@ export default function Timeline({ items }) {
     return (
         <dl ref={ref} className="timeline">
             {items.map(([k, v], i) => (
-                <div key={k} className="tl-item" style={{ "--d": `${i * 280}ms` }}>
-                    <dt className="label">{k}</dt>
-                    <dd className="mt-1 text-base sm:text-lg">{v}</dd>
+                <div key={k} className="tl-item sm:grid sm:grid-cols-[110px_1fr] sm:gap-4" style={{ "--d": `${i * 90}ms` }}>
+                    <dt className="label sm:pt-1">{k}</dt>
+                    <dd className="mt-1 sm:mt-0">{v}</dd>
                 </div>
             ))}
         </dl>

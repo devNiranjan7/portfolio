@@ -37,7 +37,7 @@ export default function Projects() {
                         <li
                             key={p.name}
                             className="project-card panel rise flex flex-col overflow-hidden rounded-3xl"
-                            style={{ animationDelay: `${i * 80}ms` }}
+                            style={{ animationDelay: `${i * 40}ms` }}
                         >
                             <div
                                 className="h-64 overflow-hidden px-5 pt-7 sm:h-72 sm:px-9 sm:pt-9"
