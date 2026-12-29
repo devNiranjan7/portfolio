@@ -71,6 +71,7 @@ Dark, warm and calm. Bone replaces white, charcoal replaces black, and structure
 |---|---|
 | Entrances | 0.9-1s rise and fade, `cubic-bezier(.2,.7,.2,1)` |
 | About headline | Words brighten with scroll |
+| About timeline | A gold line grows down through the facts, each appearing at its dot |
 | Project cards | Stack while scrolling (screens at least 1024px wide and over 700px tall) |
 | Prompt | Question types itself |
 

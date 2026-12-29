@@ -45,11 +45,11 @@ export default function Navbar({ base = "" }) {
         <header className="fixed inset-x-0 top-0 z-30 border-b border-line bg-canvas/75 backdrop-blur-xl">
             <nav
                 aria-label="Main"
-                className="mx-auto flex h-16 max-w-310 items-center justify-between gap-4 px-5"
+                className="mx-auto flex h-16 max-w-310 items-center justify-between gap-4 px-5 max-[360px]:gap-2 max-[360px]:px-3"
             >
                 <A
                     href={`${base}#top`}
-                    className="flex items-center gap-2.5 text-lg font-medium tracking-tight"
+                    className="flex items-center gap-2.5 whitespace-nowrap text-lg font-medium max-[360px]:text-base tracking-tight"
                 >
                     Dev Niranjan
                 </A>
@@ -60,7 +60,7 @@ export default function Navbar({ base = "" }) {
                     <Resume className="pill-line hidden! h-9! sm:inline-flex!">
                         Resume
                     </Resume>
-                    <A href={`${base}#contact`} className="pill pill-bone h-9!">
+                    <A href={`${base}#contact`} className="pill pill-bone h-9! whitespace-nowrap max-[360px]:px-3.5!">
                         Let&apos;s talk
                     </A>
                     <button

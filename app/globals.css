@@ -202,3 +202,79 @@ textarea:focus-visible {
 .skip:focus {
     top: 12px;
 }
+/* About facts: gold timeline */
+.tl-item {
+    position: relative;
+    padding: 0 0 24px 30px;
+}
+.tl-item:last-child {
+    padding-bottom: 0;
+}
+/* dot */
+.tl-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid var(--color-gold);
+    background: var(--color-inset);
+}
+/* each piece of line runs from its own dot to the next one, at any text height */
+.tl-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 15px;
+    bottom: -4px;
+    width: 1px;
+    background: var(--color-gold);
+    transform-origin: top;
+}
+.tl-wait .tl-item > *,
+.tl-wait .tl-item::before {
+    opacity: 0;
+}
+.tl-wait .tl-item::after {
+    transform: scaleY(0);
+}
+.tl-in .tl-item > * {
+    animation: tl-text 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) forwards;
+}
+.tl-in .tl-item::before {
+    animation: tl-dot 0.3s ease-out var(--d) forwards;
+}
+.tl-in .tl-item::after {
+    animation: tl-line 0.28s linear var(--d) forwards;
+}
+@keyframes tl-text {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes tl-dot {
+    to {
+        opacity: 1;
+    }
+}
+@keyframes tl-line {
+    to {
+        transform: scaleY(1);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tl-wait .tl-item > *,
+    .tl-wait .tl-item::before {
+        opacity: 1;
+    }
+    .tl-wait .tl-item::after {
+        transform: none;
+    }
+}

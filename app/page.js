@@ -6,6 +6,7 @@ import Skills from "@/components/Skills";
 import Mockup from "@/components/Mockup";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import Timeline from "@/components/Timeline";
 import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/data/site";
 import { homeSchema } from "@/data/schema";
@@ -41,7 +42,7 @@ const roles = [
 ];
 
 const facts = [
-    ["I study", "B.Tech IT at HBTU Kanpur, 2024–2028"],
+    ["I study", "B.Tech IT at HBTU Kanpur, 2024\u2060–\u20602028"],
     ["I build", "Web apps and machine learning tools"],
     ["I practise", "Data structures and algorithms"],
     ["I'm learning", "Machine learning"],
@@ -137,19 +138,9 @@ export default function Home() {
                                     with a team.
                                 </p>
                             </Reveal>
-                            <Reveal delay={120}>
-                                <dl className="border-t border-line">
-                                    {facts.map(([k, v]) => (
-                                        <div
-                                            key={k}
-                                            className="grid grid-cols-[110px_1fr] gap-4 border-b border-line py-4"
-                                        >
-                                            <dt className="label pt-1">{k}</dt>
-                                            <dd>{v}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
-                            </Reveal>
+                            <div>
+                                <Timeline items={facts} />
+                            </div>
                         </div>
 
                         <div className="mt-20 grid border-l border-t border-line md:grid-cols-3">
