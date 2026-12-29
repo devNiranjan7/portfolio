@@ -13,7 +13,7 @@ export default function Footer({ base = "" }) {
                     the web and learning machine learning.
                 </p>
                 <div className="flex gap-16">
-                    <div>
+                    <nav aria-label="Footer">
                         <p className="label mb-4">Page</p>
                         <ul className="space-y-2">
                             {nav.map(([n, id]) => (
@@ -27,7 +27,7 @@ export default function Footer({ base = "" }) {
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </nav>
                     <div>
                         <p className="label mb-4">Elsewhere</p>
                         <ul className="space-y-2">

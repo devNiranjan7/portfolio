@@ -88,7 +88,7 @@ export function ScrollText({ text, className = "" }) {
                 <span
                     key={i}
                     style={{
-                        opacity: i / words.length < p ? 1 : 0.18,
+                        opacity: i / words.length < p ? 1 : 0.42,
                         transition: "opacity .3s",
                     }}
                 >

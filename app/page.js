@@ -6,11 +6,20 @@ import Skills from "@/components/Skills";
 import Mockup from "@/components/Mockup";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta } from "@/data/site";
+import { homeSchema } from "@/data/schema";
 import ContactForm from "@/components/ContactForm";
 import { Reveal, Glow, ScrollText } from "@/components/fx";
 import { email, projects, github, linkedin } from "@/data/portfolio";
 
 const wrap = "mx-auto max-w-[1240px] px-5";
+export const metadata = pageMeta(
+    "/",
+    "Dev Niranjan | Full-Stack Developer",
+    "Dev Niranjan is a full-stack developer and IT student at HBTU Kanpur, building web apps with React, Next.js and Node.js and learning machine learning.",
+);
+
 const h2 = "display text-5xl md:text-7xl";
 
 const roles = [
@@ -58,8 +67,9 @@ function Head({ label, title, children }) {
 export default function Home() {
     return (
         <>
+            <JsonLd data={homeSchema} />
             <Navbar />
-            <main>
+            <main id="main">
                 <section id="top" className={`${wrap} pb-24 pt-28`}>
                     <div className="grid grid-cols-1 items-center gap-6 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.15fr_1fr] *:min-w-0">
                         <div className="rise">
@@ -98,7 +108,7 @@ export default function Home() {
                     className="border-y border-line bg-inset py-28 md:py-36"
                 >
                     <div className={wrap}>
-                        <p className="label mb-8">About</p>
+                        <h2 className="label mb-8">About</h2>
                         <ScrollText
                             className="display max-w-5xl text-4xl md:text-6xl"
                             text="I like turning a rough idea into something people can actually use: shaping the screen, building the logic behind it and, more and more, teaching it to learn from data."
@@ -227,6 +237,7 @@ export default function Home() {
                                             <a
                                                 className="pill pill-line"
                                                 href={p.code}
+                                                aria-label={`View code for ${p.name}`}
                                                 target="_blank"
                                                 rel="noreferrer"
                                             >

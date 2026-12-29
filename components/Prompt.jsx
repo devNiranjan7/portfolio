@@ -24,22 +24,13 @@ export default function Prompt() {
     const [i, setI] = useState(0);
     const [n, setN] = useState(items[0][0].length);
     useEffect(() => {
-        if (reduced()) {
-            setN(items[i][0].length);
-            return;
-        }
-        setN(0);
-        const t = setInterval(
-            () =>
-                setN((v) => {
-                    if (v >= items[i][0].length) {
-                        clearInterval(t);
-                        return v;
-                    }
-                    return v + 1;
-                }),
-            38,
-        );
+        const length = items[i][0].length;
+        let v = reduced() ? length : 0;
+        const t = setInterval(() => {
+            setN(v);
+            if (v >= length) clearInterval(t);
+            v++;
+        }, 38);
         return () => clearInterval(t);
     }, [i]);
     const [q, a, to] = items[i];
@@ -75,7 +66,10 @@ export default function Prompt() {
                     <button
                         key={label}
                         aria-pressed={k === i}
-                        onClick={() => setI(k)}
+                        onClick={() => {
+                            if (k !== i) setN(0);
+                            setI(k);
+                        }}
                         className={`cursor-pointer rounded-xl border px-3 py-2 font-label text-[13px] transition ${k === i ? "border-gold text-bone" : "border-line text-muted hover:border-strong"}`}
                     >
                         {label}

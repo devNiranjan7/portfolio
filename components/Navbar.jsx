@@ -29,7 +29,7 @@ export default function Navbar({ base = "" }) {
         on();
         addEventListener("scroll", on, { passive: true });
         return () => removeEventListener("scroll", on);
-    }, []);
+    }, [base]);
     const links = nav.map(([name, id]) => (
         <li key={id}>
             <A

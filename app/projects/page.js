@@ -2,15 +2,23 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Mockup from "@/components/Mockup";
+import JsonLd from "@/components/JsonLd";
 import { allProjects } from "@/data/portfolio";
+import { pageMeta } from "@/data/site";
+import { projectsSchema } from "@/data/schema";
 
-export const metadata = { title: "All projects, Dev Niranjan" };
+export const metadata = pageMeta(
+    "/projects",
+    "All Projects | Dev Niranjan",
+    "Web apps and machine learning projects by Dev Niranjan, including ModelForge, Chat App, Forever and more, with live demos and source code.",
+);
 
 export default function Projects() {
     return (
         <>
+            <JsonLd data={projectsSchema} />
             <Navbar base="/" />
-            <main className="mx-auto min-h-[80svh] max-w-310 px-5 pb-28 pt-32">
+            <main id="main" className="mx-auto min-h-[80svh] max-w-310 px-5 pb-28 pt-32">
                 <Link href="/#work" className="pill pill-line rise">
                     ← Back to home
                 </Link>
@@ -61,7 +69,7 @@ export default function Projects() {
                                             href={p.live}
                                             target="_blank"
                                             rel="noreferrer"
-                                            aria-label={`Open ${p.name}`}
+                                            aria-label={`Live demo of ${p.name}`}
                                         >
                                             Live demo
                                         </a>
@@ -71,7 +79,7 @@ export default function Projects() {
                                         href={p.code}
                                         target="_blank"
                                         rel="noreferrer"
-                                        aria-label={`${p.name} code`}
+                                        aria-label={`View code for ${p.name}`}
                                     >
                                         View code
                                     </a>

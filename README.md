@@ -86,6 +86,17 @@ Open [http://localhost:3000](http://localhost:3000). To build the static site in
 
 Project card visuals are drawn illustrations (`components/Mockup.jsx`), not screenshots.
 
+## Search engines
+| File | Purpose |
+|---|---|
+| `data/site.js` | Live address and per-page titles, canonical URLs and share tags |
+| `data/schema.js` | Schema.org structured data |
+| `app/robots.js`, `app/sitemap.js` | `/robots.txt` and `/sitemap.xml` |
+| `app/manifest.js` | Web app manifest and icons |
+| `public/og.jpg` | 1200×630 share image |
+
+If you change the domain, update `siteUrl` in `data/site.js`. If you add a page, add it to `app/sitemap.js`.
+
 ## Contact form
 Without a key, **Send message** opens the visitor's mail app. To receive messages by email:
 
